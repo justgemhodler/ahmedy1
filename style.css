@@ -45,7 +45,7 @@ header{
     }
 }
 .logo{
-    font-size: 26px;
+    font-size: 34px;
     font-weight: 600;
     color: white;
     text-decoration: none;
@@ -90,6 +90,7 @@ header{
     gap: 20px;
 }
 .btn{
+    position: relative;
     text-decoration: none;
     color: black;
     font-weight: 540;
@@ -100,11 +101,21 @@ header{
     border: 2px solid transparent;
     transition: 0.3s;
     margin: 0 10px;
+    overflow: hidden;
 }
-.btn:hover{
-    background-color: transparent;
-    color: white;
-    border-color: white;
+.btn::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: lightgray;
+    z-index: -1;
+    transition: 0.3s;
+}
+.btn:hover::before{
+    width: 100%;
 }
 .home-content .socials-icons{
     display: flex;
@@ -112,6 +123,7 @@ header{
     gap: 20px;
 }
 .home-content .socials-icons a{
+    position: relative;
     font-size: 18px;
     font-weight: 500;
     background-color: transparent;
@@ -119,7 +131,22 @@ header{
     border-radius: 50%;
     border: 2px solid white;
     color: white;
-    transition: 0.3s;
+    transition: 0.4s;
+    overflow: hidden;
+}
+.home-content .socials-icons a::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: #fdfdfd;
+    z-index: -1;
+    transition: 0.4s;
+}
+.home-content .socials-icons a:hover::before{
+    width: 100%;
 }
 .home-content .socials-icons a:hover{
     background-color: white;
@@ -142,4 +169,13 @@ header{
     width: 100%;
     display: block;
     object-fit: cover;
+}
+
+
+/* mobile responsive */
+@media (max-width: 768px) {
+    .navbar{
+        display: none;
+    }
+   
 }
